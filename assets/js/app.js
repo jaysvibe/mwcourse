@@ -42,11 +42,11 @@
   })();
 
   function unlockAt(id) { return SCHEDULE[id - 1]; }
-  function isUnlocked(id) { return !!(C.meta.allUnlocked) || Date.now() >= unlockAt(id).getTime(); }
+  function isUnlocked(id) { return !!(C.meta.allUnlocked) || (C.meta.unlockThrough && id <= C.meta.unlockThrough) || Date.now() >= unlockAt(id).getTime(); }
   function todayId() {
     if (C.meta.allUnlocked) return 1;
     var id = 0;
-    for (var i = 1; i <= C.meta.totalDays; i++) { if (isUnlocked(i)) id = i; }
+    for (var i = 1; i <= C.meta.totalDays; i++) { if (Date.now() >= unlockAt(i).getTime()) id = i; }
     return id; // 0 表示还没开课
   }
   function hasContent(id) { return !!(C.content && C.content[id]); }
@@ -87,14 +87,14 @@
   function viewHome() {
     var tid = todayId();
     var nextId = Math.min(tid + 1, C.meta.totalDays);
-    var unlockedCount = C.meta.allUnlocked ? C.meta.totalDays : tid;
+    var unlockedCount = C.meta.allUnlocked ? C.meta.totalDays : Math.max(tid, C.meta.unlockThrough || 0);
     var pct = Math.round(done.length / C.meta.totalDays * 100);
 
     var html = "";
     html += '<section class="hero">';
     html += '<p class="eyebrow">' + esc(C.meta.title) + "</p>";
     html += "<h1>从听懂客户，<br>到<em>敢说能做 / 不能做</em></h1>";
-    html += "<p>60 个工作日，每天 1 小时。讲原理、判据和现场动作：<br>拿到图纸知道先问什么，客户问参数知道怎么拆。</p>";
+    html += "<p>75 课，10 个阶段。讲原理、判据和现场动作：<br>拿到图纸知道先问什么，客户问参数知道怎么拆。</p>";
     html += '<div class="hero-actions">';
     if (tid > 0) {
       html += '<a class="btn btn-primary" href="#/lesson/' + tid + '">' + (done.indexOf(tid) >= 0 ? "复习第 " + tid + " 课" : "开始第 " + tid + " 课") + "</a>";
@@ -119,7 +119,7 @@
       html += '<div class="section-h"><h2>今日课程</h2><span class="more">' + fmtCN(unlockAt(tid)) + " 09:00 解锁</span></div>";
       html += '<div class="today">';
       html += "<div>";
-      html += '<span class="today-tag">DAY ' + tid + " · 第 " + meta.week + " 章</span>";
+      html += '<span class="today-tag">DAY ' + tid + " · 第 " + meta.week + " 阶段</span>";
       html += "<h3>" + esc(L.title || meta.t) + "</h3>";
       html += "<p>" + esc(L.sub ? L.sub.slice(0, 62) + "…" : meta.focus) + "</p>";
       html += '<div class="today-meta"><span><i class="dot"></i>约 60 分钟</span><span>' + esc(meta.focus) + "</span></div>";
@@ -133,7 +133,7 @@
     // 本周
     var curWeek = tid > 0 ? C.lessons[tid - 1].week : 1;
     html += '<section class="section">';
-    html += '<div class="section-h"><h2>本章 · 第' + curWeek + " 章</h2><span class=\"more\">" + esc(C.weeks[curWeek - 1].goal) + "</span></div>";
+    html += '<div class="section-h"><h2>本阶段</h2><span class="more">' + esc(C.weeks[curWeek - 1].goal || "") + "</span></div>";
     html += '<div class="weeks">' + weekCard(curWeek) + "</div>";
     html += "</section>";
 
@@ -172,8 +172,8 @@
 
   /* ---------------- 视图：课程表 ---------------- */
   function viewPlan() {
-    var html = '<h1 style="font-size:clamp(22px,4vw,30px);margin:0 0 6px">60 个工作日，9 章</h1>';
-    html += '<p style="color:var(--muted);margin:0 0 8px;max-width:64ch">九个章节：从参数、材料、标准，到波纹管结构、设计、制造，再到膨胀节、换热器、膜片膜盒、金属软管和检测。每课讲原理、判据和现场动作，不背参数；按工作日 09:00 解锁，周末不更新。</p>';
+    var html = '<h1 style="font-size:clamp(22px,4vw,30px);margin:0 0 6px">75 课，10 个阶段</h1>';
+    html += '<p style="color:var(--muted);margin:0 0 8px;max-width:64ch">按手册分为 10 个阶段：基础力学、工程材料、机械基础零件、机械传动、动力与执行机构、流体阀门与真空、机械制造工艺、图纸与质量检验、工业自动化、工业设备综合应用。前 10 课已上线，其余逐步制作。</p>';
     html += '<p class="fine" style="margin-bottom:18px">进度会保存在本机浏览器；换设备不同步。</p>';
     var grouped = {};
     C.lessons.forEach(function (l) { (grouped[l.week] = grouped[l.week] || []).push(l); });
@@ -208,6 +208,45 @@
       '<p style="color:var(--ink-2)">所有图示与计算器都是离线可用的；断网、出差都不影响。</p>';
   }
 
+  /* ---------------- 视图：课程（GPT 正文，Shadow DOM 隔离样式） ---------------- */
+  function viewGptLesson(id, meta, L) {
+    var toc = L.toc || [];
+    var html = '<div class="crumb"><a href="#/plan">课程表</a> / ' + esc(meta.week) + ' / 第 ' + id + " 课</div>";
+    html += '<div class="lesson-wrap">';
+    html += '<aside class="toc"><h4>本课目录</h4><ol>';
+    toc.forEach(function (t, k) {
+      html += '<li><a href="#/lesson/' + id + '" data-gpt-anchor="' + esc(t.id) + '">' + esc(t.x) + "</a></li>";
+    });
+    html += '</ol><div class="toc-prog">' + (done.indexOf(id) >= 0 ? "✓ 已完成本课" : "约 35–55 分钟") + "</div></aside>";
+    html += '<article class="article" style="padding:0;background:transparent;border:0;max-width:none"><div id="gptMount"></div></article>';
+    html += "</div>";
+    return html;
+  }
+
+  function mountGpt(app, id) {
+    var host = app.querySelector("#gptMount");
+    var L = C.content[parseInt(id, 10)];
+    if (!host || !L || !L.html) return;
+    var root = host.attachShadow({ mode: "open" });
+    root.innerHTML = "<style>" + (L.style || "") + "</style>" + L.html;
+    var extra = document.createElement("style");
+    extra.textContent = ":host{display:block} article{padding:30px 36px!important;margin:0!important;max-width:none!important}";
+    root.appendChild(extra);
+    root.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var el = root.getElementById(a.getAttribute("href").slice(1));
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      });
+    });
+    app.querySelectorAll("[data-gpt-anchor]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var el = root.getElementById(a.getAttribute("data-gpt-anchor"));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
   /* ---------------- 视图：课程 ---------------- */
   function viewLesson(id) {
     id = parseInt(id, 10);
@@ -234,10 +273,12 @@
         '<p style="margin-top:18px"><a class="btn btn-ghost" href="#/plan">返回课程表</a></p></div>';
     }
 
+    if (L.html) return viewGptLesson(id, meta, L);
+
     var toc = [];
     L.blocks.forEach(function (b, i) { if (b.t === "h2") toc.push({ i: i, x: b.x }); });
 
-    var html = '<div class="crumb"><a href="#/plan">课程表</a> / 第 ' + meta.week + ' 章 / <span style="color:var(--ink-2)">DAY ' + id + "</span></div>";
+    var html = '<div class="crumb"><a href="#/plan">课程表</a> / 第 ' + meta.week + ' 阶段 / <span style="color:var(--ink-2)">第 ' + id + " 课</span></div>";
     html += '<div class="lesson-wrap">';
 
     // 侧栏
@@ -1402,6 +1443,7 @@
     else { html = viewHome(); }
 
     app.innerHTML = html;
+    if (r.name === "lesson") mountGpt(app, r.arg);
     setActiveNav(r.name === "lesson" ? "plan" : r.name);
     if (r.name === "lab" && window.LAB) { LAB.init(app); }
 
@@ -1486,3 +1528,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
+

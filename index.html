@@ -1,130 +1,83 @@
-<!doctype html><html lang='zh-CN'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>机械工程 75 课 · MW</title><style>
-:root{--g:#006961;--ink:#19313b;--muted:#5b7078;--line:#d7e0dd;--bg:#f3f5f2;--card:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",sans-serif}
-header{background:#103342;color:#e5ede8}
-.hd{max-width:1180px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.hd b{font:700 22px Georgia;color:#f4d1a1;margin-right:auto}
-.hd a{color:#e7efeb;text-decoration:none;font-size:14px}
-.hd a:hover{color:#f7c68b}
-.wrap{max-width:1180px;margin:0 auto;padding:34px 24px 80px}
-.hero{background:#103342;color:#fff;border-radius:14px;padding:38px 42px;margin-bottom:30px}
-.hero .eyebrow{color:#f4c27c;font-weight:700;letter-spacing:.08em;font-size:14px}
-.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.25;margin:12px 0 10px}
-.hero p{max-width:760px;color:#d6e2dd;margin:0 0 8px}
-.hero small{color:#a9c0ba}
-.stage{margin:34px 0 42px}
-.stage h2{font-size:24px;margin:0 0 4px;border-left:5px solid #f1b645;padding-left:14px;line-height:1.35}
-.stage .goal{color:var(--muted);margin:0 0 16px 19px;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 17px;color:inherit;text-decoration:none}
-.card:hover{border-color:#2b8a80;box-shadow:0 6px 20px rgba(16,51,66,.08)}
-.card .id{font:700 12px Arial;color:#b05a26;letter-spacing:.06em}
-.card h3{font-size:17px;line-height:1.45;margin:5px 0 10px;flex:1}
-.card .st{font-size:12px;color:var(--muted)}
-.card.on .st{color:#08756b;font-weight:700}
-.card.off{background:#fafbf9;color:#7b8b90;border-style:dashed}
-.card.off h3{font-weight:500}
-footer{border-top:2px solid #f1b645;margin-top:40px;padding-top:22px;color:var(--muted);font-size:13px}
-footer a{color:#08756b}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.cards{grid-template-columns:1fr}.hero{padding:26px 22px}.wrap{padding:20px 14px 60px}.hd{padding:14px 16px}}
-</style>
-<header><div class='hd'><b>MW · Mechanics</b><a href='index.html'>课程目录</a><a href='lessons/047-lathe-and-turning/index.html'>047 车床</a><a href='lessons/029-ball-screws/index.html'>029 丝杠</a><a href='lessons/034-pneumatic-actuators/index.html'>034 气缸</a><a href='legacy.html'>旧版工具</a></div></header>
-<div class='wrap'><section class='hero'><div class='eyebrow'>机械工程 75 课</div><h1>读懂机器怎样工作</h1><p>面向非机械专业从业者的职业基础课程：从单位、受力、材料和零件，一直走到传动、流体、制造工艺、图纸、自动化与行业设备。</p><p>十大学习阶段，75 节核心课程；每课建议 35–55 分钟正文、10–20 分钟练习。</p><small>已上线：001–010 ｜ 样板课：029、034、047 ｜ 其余按阶段逐步制作</small></section>
-<section class='stage'><h2>第01阶段：基础力学</h2><p class='goal'>建立工程计算与受力分析的基础，区分力、力矩、应力、刚度、能量与疲劳。</p><div class='cards'>
-<a class='card on' href='lessons/001-units-and-measurement/index.html'><span class='id'>001</span><h3>工程单位、尺寸与测量</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/002-force-and-free-body/index.html'><span class='id'>002</span><h3>力与受力分析</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/003-torque-and-leverage/index.html'><span class='id'>003</span><h3>力矩、扭矩与杠杆</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/004-stress-and-strain/index.html'><span class='id'>004</span><h3>应力、应变与材料变形</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/005-elasticity-and-stiffness/index.html'><span class='id'>005</span><h3>弹性、刚度与胡克定律</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/006-friction-wear-lubrication/index.html'><span class='id'>006</span><h3>摩擦、磨损与润滑</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/007-motion-work-power/index.html'><span class='id'>007</span><h3>运动、转速、功与功率</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/008-fatigue-and-failure/index.html'><span class='id'>008</span><h3>疲劳、循环寿命与失效</h3><span class='st'>已上线 · 15 道互动题</span></a>
-</div></section>
-<section class='stage'><h2>第02阶段：工程材料</h2><p class='goal'>看懂常用金属与非金属材料、性能和选材边界，识别材料替代风险。</p><div class='cards'>
-<a class='card on' href='lessons/009-material-properties/index.html'><span class='id'>009</span><h3>材料性能与工程选材</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<a class='card on' href='lessons/010-carbon-alloy-spring-steel/index.html'><span class='id'>010</span><h3>碳钢、合金钢与弹簧钢</h3><span class='st'>已上线 · 15 道互动题</span></a>
-<div class='card off'><span class='id'>011</span><h3>不锈钢及其常见牌号</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>012</span><h3>镍基合金与特殊合金</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>013</span><h3>铝、铜、钛与工程塑料</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>014</span><h3>热处理与材料状态</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>015</span><h3>腐蚀、表面处理与材料证明</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第03阶段：机械基础零件</h2><p class='goal'>认识主要零件的结构、受力、装配与选型依据。</p><div class='cards'>
-<div class='card off'><span class='id'>016</span><h3>轴、轴肩与轴套</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>017</span><h3>轴承：结构与工作原理</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>018</span><h3>轴承：游隙、预紧、选型与安装</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>019</span><h3>齿轮的结构、啮合与传动比</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>020</span><h3>螺纹及其机械作用</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>021</span><h3>紧固件与螺栓连接</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>022</span><h3>弹簧：类型、结构与功能</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>023</span><h3>密封件与静密封、动密封</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第04阶段：机械传动</h2><p class='goal'>把旋转和直线运动串起来，分析传动链、精度、负载与装配。</p><div class='cards'>
-<div class='card off'><span class='id'>024</span><h3>联轴器：连接两根轴</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>025</span><h3>皮带轮与皮带传动</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>026</span><h3>链条与链轮传动</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>027</span><h3>减速机与行星齿轮</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>028</span><h3>直线导轨与滑块</h3><span class='st'>待制作</span></div>
-<a class='card on' href='lessons/029-ball-screws/index.html'><span class='id'>029</span><h3>丝杠、滚珠丝杠与直线驱动</h3><span class='st'>样板课 · 15 道互动题</span></a>
-<div class='card off'><span class='id'>030</span><h3>一套完整的直线运动平台</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第05阶段：动力与执行机构</h2><p class='goal'>理解电机、气缸、液压缸及驱动系统，从运动需求反推选型问题。</p><div class='cards'>
-<div class='card off'><span class='id'>031</span><h3>电机为什么会转</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>032</span><h3>常见工业电机与速度扭矩曲线</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>033</span><h3>伺服电机、驱动器与编码器</h3><span class='st'>待制作</span></div>
-<a class='card on' href='lessons/034-pneumatic-actuators/index.html'><span class='id'>034</span><h3>气缸与气动执行机构</h3><span class='st'>样板课 · 15 道互动题</span></a>
-<div class='card off'><span class='id'>035</span><h3>液压缸与液压执行机构</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>036</span><h3>执行机构的选型思路</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>037</span><h3>运动周期、节拍与负载工况</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第06阶段：流体、阀门与真空系统</h2><p class='goal'>掌握压力、流量、泵、阀、真空和波纹管动态密封之间的关系。</p><div class='cards'>
-<div class='card off'><span class='id'>038</span><h3>流体、压力与压差</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>039</span><h3>流量、流速与管路压降</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>040</span><h3>泵：输送液体的设备</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>041</span><h3>压缩机：如何提供压缩空气</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>042</span><h3>阀门：结构、类型与开关原理</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>043</span><h3>波纹管密封阀与动态密封</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>044</span><h3>真空的建立、测量与泄漏</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>045</span><h3>流体与真空系统的组成和读图</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第07阶段：机械制造工艺</h2><p class='goal'>从毛坯到成品看懂加工设备、工艺限制、精度、质量与成本。</p><div class='cards'>
-<div class='card off'><span class='id'>046</span><h3>毛坯、加工基准与制造流程</h3><span class='st'>待制作</span></div>
-<a class='card on' href='lessons/047-lathe-and-turning/index.html'><span class='id'>047</span><h3>车床与车削加工</h3><span class='st'>样板课 · 15 道互动题</span></a>
-<div class='card off'><span class='id'>048</span><h3>铣床与铣削加工</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>049</span><h3>钻孔、扩孔、铰孔与攻丝</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>050</span><h3>磨削、研磨与表面精加工</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>051</span><h3>钣金、冲压与线材成型</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>052</span><h3>铸造与锻造</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>053</span><h3>焊接、钎焊与其他连接</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>054</span><h3>薄壁零件：液压成型、电铸与边缘焊接</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>055</span><h3>工艺路线、工装、批量与制造成本</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第08阶段：工程图纸与质量检验</h2><p class='goal'>从三视图到公差和检测，读懂图纸并识别技术与质量信息缺口。</p><div class='cards'>
-<div class='card off'><span class='id'>056</span><h3>工程图的视图、剖面与标注</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>057</span><h3>尺寸公差、极限尺寸与尺寸链</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>058</span><h3>孔轴配合、间隙与过盈</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>059</span><h3>形位公差（一）：形状与基准入门</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>060</span><h3>形位公差（二）：方向、位置与跳动</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>061</span><h3>表面粗糙度与表面质量</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>062</span><h3>检测工具、量具与质量控制</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>063</span><h3>完整图纸审查与供应商询价</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第09阶段：工业自动化</h2><p class='goal'>理解设备如何感知、判断、驱动和反馈，读懂自动化协同动作。</p><div class='cards'>
-<div class='card off'><span class='id'>064</span><h3>传感器如何感知机械状态</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>065</span><h3>PLC与设备控制逻辑</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>066</span><h3>工业电气、信号与安全联锁</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>067</span><h3>闭环控制、定位精度与多轴协同</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>068</span><h3>工业机器人及末端执行器</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>069</span><h3>机器视觉与检测</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>070</span><h3>自动化设备联调与故障分析</h3><span class='st'>待制作</span></div>
-</div></section>
-<section class='stage'><h2>第10阶段：工业设备综合应用</h2><p class='goal'>把机械工程知识迁移到真实行业系统，理解功能需求与工程评审。</p><div class='cards'>
-<div class='card off'><span class='id'>071</span><h3>半导体设备（一）：真空与气体系统</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>072</span><h3>半导体设备（二）：精密运动与贴装</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>073</span><h3>汽车：底盘、动力总成与精密零部件</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>074</span><h3>医疗设备与精密机器人</h3><span class='st'>待制作</span></div>
-<div class='card off'><span class='id'>075</span><h3>航空航天与全课程综合工程评审</h3><span class='st'>待制作</span></div>
-</div></section>
-<footer>MW 机械工程 75 课 · 课程正文与资源来自本地制作文件；<a href='legacy.html'>旧版工具（图纸基础 / 3D 实验室）</a>。例题均为教学情境，标准与材料数据以实际样本/标准为准。</footer></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#001223">
+<title>MW 机械工程 75 课</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAnFBMVEUAEiP/////1gAAECHApgiOlp7/63+AdBH/2AAHFyLU19oHGCj4+PkAECMFFSL81AAwNhwsMx0cKzsRITHpxgNGU1///fHxzAIXIyAZJR81OhwOHCFAQxptZhRgXBXu7/A9S1dtd4Gdig2kqrFQXWjc3+HIrAhcWRbStAaxt7t7hY1lYBUoMyw7PxvXzo/hvwSplAzKuVErOkggLjQgpSv9AAADeUlEQVR4nO3ae1PTQBTG4dBQKdhUpYgiaFtbLop4/f7fzewmDdns5ZxszqaO875/ZzoPv1mSgSbLMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDIpczryvYn8i/Mmp5tvu65KmLq5Mb3ocWp4/3iwEocrvb+ZSlLt5/fvXAUhenH99dfFqkyl12vj06YqmVeTJ7uKEppfliNkuoVmaWWplnE6UmP7PsrK4s1TJGc3ltZqh1ZzWyte6sr0zUem8m1cWV7lyrg59Zdd6rZb3tzqS66Uy2bjqnat02B9WtzlTrtjlFa9McUBudK/WTO2DxfDZStM4ts1etOk86u/vgohRmZ/nWttmjru91HYtLbXWWbv32zDY71dbZ8LZ2dJZVu80OtbOzu7Wrs+QJWXvMltrX2W7t6SzX2tfZUnfudaHWvs5CrXN/54461NlUBzrLtA51NtTBzqY6bB7cOqfMjZro3FI773WSrWlzrXY9U+wpNXE2BrdmdN6rffc6u/WC7DxMzTMr9TdOZ7W7J0bnSn2f1FyqvzPNk8kPTmet/nkdcazD9zpzly+YlAn7uuPXSTv3UzN3/KZ/Z+KZklpddo44G/06S6tnUZ37myXVY3WWVI/XWU4dZY7sLKUe82yIqaM6973XyarH7yygHuWZIqs+TOdh6nHvdTLqw3WOVx+yc6x67GeKhPqwZyNSfYBnylD1v9C5tzrqd3D5hWtZsX+6y1/sv2GjOvNPx2rzm/nzzad/TnjquPtGxn5+rzYvc556Pl0W1yx1bGeuWpmzUj3nmPOMpY7uzFRrc3nl+ZZlzjjqQWaGujZrdbj18/9/KfWAs8FSN2ZS3f5PO6Ee1plUl+bWlaETYn6nEVIP7kyoW51rta9199ujgHp456C6Yw60tr+n86lFOgfUltnb2vWNqFs98L5Bqh1mT2v3d88utVhnj9ppdrb2fctvqwU7O9Ues6O1/32KrlrYbKm9Zqt16M0VUy16NhzqgLmjDr8jZKilO3fUxjPFqWaZDXWCztqyVwc76yub1lvqvbdGnaKztlRq0ty0nm/PyTcMK3Wiztqi1AzzvjVtrtXi9w3Dsj5jmSs1x1yp03XWlvWOZVbqDcus1I8JO2tLwX2/O+/xJnjiN7wxDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDPt/9xeYmGUjUJMxvQAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/lab.css">
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollBar"></i></div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#/home" aria-label="返回首页">
+      <img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAnFBMVEUAEiP/////1gAAECHApgiOlp7/63+AdBH/2AAHFyLU19oHGCj4+PkAECMFFSL81AAwNhwsMx0cKzsRITHpxgNGU1///fHxzAIXIyAZJR81OhwOHCFAQxptZhRgXBXu7/A9S1dtd4Gdig2kqrFQXWjc3+HIrAhcWRbStAaxt7t7hY1lYBUoMyw7PxvXzo/hvwSplAzKuVErOkggLjQgpSv9AAADeUlEQVR4nO3ae1PTQBTG4dBQKdhUpYgiaFtbLop4/f7fzewmDdns5ZxszqaO875/ZzoPv1mSgSbLMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDIpczryvYn8i/Mmp5tvu65KmLq5Mb3ocWp4/3iwEocrvb+ZSlLt5/fvXAUhenH99dfFqkyl12vj06YqmVeTJ7uKEppfliNkuoVmaWWplnE6UmP7PsrK4s1TJGc3ltZqh1ZzWyte6sr0zUem8m1cWV7lyrg59Zdd6rZb3tzqS66Uy2bjqnat02B9WtzlTrtjlFa9McUBudK/WTO2DxfDZStM4ts1etOk86u/vgohRmZ/nWttmjru91HYtLbXWWbv32zDY71dbZ8LZ2dJZVu80OtbOzu7Wrs+QJWXvMltrX2W7t6SzX2tfZUnfudaHWvs5CrXN/54461NlUBzrLtA51NtTBzqY6bB7cOqfMjZro3FI773WSrWlzrXY9U+wpNXE2BrdmdN6rffc6u/WC7DxMzTMr9TdOZ7W7J0bnSn2f1FyqvzPNk8kPTmet/nkdcazD9zpzly+YlAn7uuPXSTv3UzN3/KZ/Z+KZklpddo44G/06S6tnUZ37myXVY3WWVI/XWU4dZY7sLKUe82yIqaM6973XyarH7yygHuWZIqs+TOdh6nHvdTLqw3WOVx+yc6x67GeKhPqwZyNSfYBnylD1v9C5tzrqd3D5hWtZsX+6y1/sv2GjOvNPx2rzm/nzzad/TnjquPtGxn5+rzYvc556Pl0W1yx1bGeuWpmzUj3nmPOMpY7uzFRrc3nl+ZZlzjjqQWaGujZrdbj18/9/KfWAs8FSN2ZS3f5PO6Ee1plUl+bWlaETYn6nEVIP7kyoW51rta9199ujgHp456C6Yw60tr+n86lFOgfUltnb2vWNqFs98L5Bqh1mT2v3d88utVhnj9ppdrb2fctvqwU7O9Ues6O1/32KrlrYbKm9Zqt16M0VUy16NhzqgLmjDr8jZKilO3fUxjPFqWaZDXWCztqyVwc76yub1lvqvbdGnaKztlRq0ty0nm/PyTcMK3Wiztqi1AzzvjVtrtXi9w3Dsj5jmSs1x1yp03XWlvWOZVbqDcus1I8JO2tLwX2/O+/xJnjiN7wxDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDPt/9xeYmGUjUJMxvQAAAABJRU5ErkJggg==" alt="MW Components" width="38" height="38">
+      <span class="brand-txt">
+        <b>机械工程 75 课</b>
+        <i>75 课 · 10 个阶段</i>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#/home" data-nav="home">首页</a>
+      <a href="#/basics" data-nav="basics">图纸基础</a>
+      <a href="#/plan" data-nav="plan">课程表</a>
+      <a href="#/method" data-nav="method">学习法</a>
+      <a href="#/lab" data-nav="lab">3D 实验室</a>
+      
+    </nav>
+
+    <div class="hdr-right">
+      <span class="hdr-progress" id="hdrProgress" title="已完成课时">0 / 60</span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换深色模式" title="切换主题">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="app"></main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAnFBMVEUAEiP/////1gAAECHApgiOlp7/63+AdBH/2AAHFyLU19oHGCj4+PkAECMFFSL81AAwNhwsMx0cKzsRITHpxgNGU1///fHxzAIXIyAZJR81OhwOHCFAQxptZhRgXBXu7/A9S1dtd4Gdig2kqrFQXWjc3+HIrAhcWRbStAaxt7t7hY1lYBUoMyw7PxvXzo/hvwSplAzKuVErOkggLjQgpSv9AAADeUlEQVR4nO3ae1PTQBTG4dBQKdhUpYgiaFtbLop4/f7fzewmDdns5ZxszqaO875/ZzoPv1mSgSbLMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDMAzDIpczryvYn8i/Mmp5tvu65KmLq5Mb3ocWp4/3iwEocrvb+ZSlLt5/fvXAUhenH99dfFqkyl12vj06YqmVeTJ7uKEppfliNkuoVmaWWplnE6UmP7PsrK4s1TJGc3ltZqh1ZzWyte6sr0zUem8m1cWV7lyrg59Zdd6rZb3tzqS66Uy2bjqnat02B9WtzlTrtjlFa9McUBudK/WTO2DxfDZStM4ts1etOk86u/vgohRmZ/nWttmjru91HYtLbXWWbv32zDY71dbZ8LZ2dJZVu80OtbOzu7Wrs+QJWXvMltrX2W7t6SzX2tfZUnfudaHWvs5CrXN/54461NlUBzrLtA51NtTBzqY6bB7cOqfMjZro3FI773WSrWlzrXY9U+wpNXE2BrdmdN6rffc6u/WC7DxMzTMr9TdOZ7W7J0bnSn2f1FyqvzPNk8kPTmet/nkdcazD9zpzly+YlAn7uuPXSTv3UzN3/KZ/Z+KZklpddo44G/06S6tnUZ37myXVY3WWVI/XWU4dZY7sLKUe82yIqaM6973XyarH7yygHuWZIqs+TOdh6nHvdTLqw3WOVx+yc6x67GeKhPqwZyNSfYBnylD1v9C5tzrqd3D5hWtZsX+6y1/sv2GjOvNPx2rzm/nzzad/TnjquPtGxn5+rzYvc556Pl0W1yx1bGeuWpmzUj3nmPOMpY7uzFRrc3nl+ZZlzjjqQWaGujZrdbj18/9/KfWAs8FSN2ZS3f5PO6Ee1plUl+bWlaETYn6nEVIP7kyoW51rta9199ujgHp456C6Yw60tr+n86lFOgfUltnb2vWNqFs98L5Bqh1mT2v3d88utVhnj9ppdrb2fctvqwU7O9Ues6O1/32KrlrYbKm9Zqt16M0VUy16NhzqgLmjDr8jZKilO3fUxjPFqWaZDXWCztqyVwc76yub1lvqvbdGnaKztlRq0ty0nm/PyTcMK3Wiztqi1AzzvjVtrtXi9w3Dsj5jmSs1x1yp03XWlvWOZVbqDcus1I8JO2tLwX2/O+/xJnjiN7wxDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDMMwDPt/9xeYmGUjUJMxvQAAAABJRU5ErkJggg==" alt="MW Components"> MW Components · 销售工程师训练营</div>
+    <p><b>MW 销售工程师训练营</b>　·　75 课 · 10 个阶段　·　每课约 35–55 分钟</p>
+    
+    <p class="fine">站内所有参数、寿命与量级均为教学用途，正式选型请以 MW 官方样本与工程确认为准。</p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="移动端导航">
+  <a href="#/home" data-nav="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>首页</span>
+  </a>
+  <a href="#/basics" data-nav="basics">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 18.5V5.5M8 7h8M8 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>图纸</span>
+  </a>
+  <a href="#/plan" data-nav="plan">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>课程表</span>
+  </a>
+  <a href="#/method" data-nav="method">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>学习法</span>
+  </a>
+  <a href="#/lab" data-nav="lab">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 8 9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+    <span>实验室</span>
+  </a>
+</nav>
+
+<script src="assets/js/mech-data.js"></script>
+<script src="assets/js/basics.js"></script>
+<script src="assets/js/lab.js"></script>
+<script src="assets/js/app.js"></script>
+<a href="#/auto" class="auto-dot" title="Auto" aria-label="Auto">A</a>
+</body>
+</html>

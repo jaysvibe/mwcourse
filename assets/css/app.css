@@ -766,3 +766,6 @@ body::before{
   .lesson-row .st{display:none}
   .lesson-row .t small{white-space:normal;overflow:visible}
 }
+/* 机械工程 75 课：GPT 正文原样装载 */
+.gpt-lesson-wrap{width:100vw;margin-left:calc(50% - 50vw);background:#f5f6f4}
+.gpt-frame{display:block;width:100%;border:0;min-height:900px;background:#f5f6f4}

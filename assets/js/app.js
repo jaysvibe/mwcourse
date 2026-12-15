@@ -208,43 +208,28 @@
       '<p style="color:var(--ink-2)">所有图示与计算器都是离线可用的；断网、出差都不影响。</p>';
   }
 
-  /* ---------------- 视图：课程（GPT 正文，Shadow DOM 隔离样式） ---------------- */
+  /* ---------------- 视图：课程（GPT 正文，iframe 原样装载） ---------------- */
   function viewGptLesson(id, meta, L) {
-    var toc = L.toc || [];
-    var html = '<div class="crumb"><a href="#/plan">课程表</a> / ' + esc(meta.week) + ' / 第 ' + id + " 课</div>";
-    html += '<div class="lesson-wrap">';
-    html += '<aside class="toc"><h4>本课目录</h4><ol>';
-    toc.forEach(function (t, k) {
-      html += '<li><a href="#/lesson/' + id + '" data-gpt-anchor="' + esc(t.id) + '">' + esc(t.x) + "</a></li>";
-    });
-    html += '</ol><div class="toc-prog">' + (done.indexOf(id) >= 0 ? "✓ 已完成本课" : "约 35–55 分钟") + "</div></aside>";
-    html += '<article class="article" style="padding:0;background:transparent;border:0;max-width:none"><div id="gptMount"></div></article>';
-    html += "</div>";
+    var html = '<div class="crumb"><a href="#/plan">课程表</a> / 第 ' + meta.week + ' 阶段 / 第 ' + id + " 课</div>";
+    html += '<div class="gpt-lesson-wrap"><iframe id="gptFrame" class="gpt-frame" title="' + esc(L.title) + '" src="' + esc(L.embed) + '"></iframe></div>';
     return html;
   }
 
   function mountGpt(app, id) {
-    var host = app.querySelector("#gptMount");
-    var L = C.content[parseInt(id, 10)];
-    if (!host || !L || !L.html) return;
-    var root = host.attachShadow({ mode: "open" });
-    root.innerHTML = "<style>" + (L.style || "") + "</style>" + L.html;
-    var extra = document.createElement("style");
-    extra.textContent = ":host{display:block} article{padding:30px 36px!important;margin:0!important;max-width:none!important}";
-    root.appendChild(extra);
-    root.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        var el = root.getElementById(a.getAttribute("href").slice(1));
-        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
-      });
-    });
-    app.querySelectorAll("[data-gpt-anchor]").forEach(function (a) {
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        var el = root.getElementById(a.getAttribute("data-gpt-anchor"));
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
+    var f = app.querySelector("#gptFrame");
+    if (!f) return;
+    function fit() {
+      try {
+        var d = f.contentDocument;
+        var h = Math.max(d.documentElement.scrollHeight, d.body ? d.body.scrollHeight : 0);
+        if (h > 300) f.style.height = h + 40 + "px";
+      } catch (e) { }
+    }
+    f.addEventListener("load", fit);
+    window.addEventListener("resize", fit);
+    var n = 0;
+    var timer = setInterval(function () { fit(); n++; if (n > 80) clearInterval(timer); }, 250);
+    setTimeout(fit, 600);
   }
 
   /* ---------------- 视图：课程 ---------------- */
@@ -273,7 +258,7 @@
         '<p style="margin-top:18px"><a class="btn btn-ghost" href="#/plan">返回课程表</a></p></div>';
     }
 
-    if (L.html) return viewGptLesson(id, meta, L);
+    if (L.embed) return viewGptLesson(id, meta, L);
 
     var toc = [];
     L.blocks.forEach(function (b, i) { if (b.t === "h2") toc.push({ i: i, x: b.x }); });
